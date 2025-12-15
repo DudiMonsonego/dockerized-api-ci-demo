@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Demo API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        h1, h2 { color: #333; }
+        button { margin: 5px; padding: 10px; }
+        p { font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h1>Quote of the Day</h1>
+    <button onclick="getQuote()">Get Quote</button>
+    <p id="quote"></p>
+
+    <h2>Server Status</h2>
+    <button onclick="getStatus()">Check Status</button>
+    <p id="status"></p>
+
+    <h2>API Stats</h2>
+    <button onclick="getStats()">Show Stats</button>
+    <p id="stats"></p>
+
+    <script>
+        async function getQuote() {
+            const res = await fetch('/api/quote');
+            const data = await res.json();
+            document.getElementById('quote').innerText = data.quote;
+        }
+
+        async function getStatus() {
+            const res = await fetch('/api/status');
+            const data = await res.json();
+            document.getElementById('status').innerText = `Status: ${data.status}, Time: ${data.time}`;
+        }
+
+        async function getStats() {
+            const res = await fetch('/api/stats');
+            const data = await res.json();
+            document.getElementById('stats').innerText = `Quote requests: ${data.quote}, Status requests: ${data.status}`;
+        }
+    </script>
+</body>
+</html>

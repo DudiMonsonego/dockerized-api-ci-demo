@@ -1,0 +1,26 @@
+name: CI - Docker Build & Smoke Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t dockerized-api .
+
+      - name: Run container
+        run: |
+          docker run -d -p 5000:5000 dockerized-api
+          sleep 5
+
+      - name: Smoke test
+        run: curl http://localhost:5000/api/status
