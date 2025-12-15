@@ -8,7 +8,7 @@ reliable execution, and real-world development practices**.
 
 ---
 
-## 🚀 What This Project Demonstrates
+##  What This Project Demonstrates
 
 - Building a REST API with Flask
 - Containerizing the application using Docker
@@ -19,7 +19,7 @@ reliable execution, and real-world development practices**.
 
 ---
 
-## 🧩 Tech Stack
+##  Tech Stack
 
 - **Python / Flask** – Backend API
 - **SQLite** – Lightweight persistence
@@ -29,7 +29,7 @@ reliable execution, and real-world development practices**.
 
 ---
 
-## 🔀 API Endpoints
+## API Endpoints
 
 | Method | Endpoint        | Description                          |
 |------|-----------------|--------------------------------------|
@@ -38,7 +38,7 @@ reliable execution, and real-world development practices**.
 
 ---
 
-## 🐳 Running Locally
+## Running Locally
 
 ### Prerequisites
 - Docker
